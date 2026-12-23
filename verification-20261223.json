@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "github_repo": "https://github.com/Ruriy06/cf-200",
+  "addresses_raw": "https://raw.githubusercontent.com/Ruriy06/cf-200/main/addresses.txt",
+  "addresses_file": {
+    "path": "addresses.txt",
+    "lines": 208,
+    "sha256": "669f9197a2fe631d9e11ccbd2d06545673753f9c3db57db947870e0f9ddf52f2"
+  },
+  "previous_addresses_file": {
+    "lines": 200,
+    "sha256": "7f6f266d629f02693aa3440079d342f245fc08def699cbe1d4e3e68e6fc8eea3",
+    "source_date": "2026-12-22"
+  },
+  "added_lines": 8,
+  "added_order": [
+    "172.66.171.172",
+    "172.66.171.74",
+    "104.18.33.217",
+    "172.64.152.224",
+    "104.18.40.56",
+    "104.18.39.236",
+    "104.18.33.5",
+    "104.18.46.37"
+  ],
+  "unique_ips": 208,
+  "all_official_cloudflare_ipv4": true,
+  "new_entries": [
+    {
+      "ip": "172.66.171.172",
+      "label": "中国香港",
+      "colo_observed": "HKG",
+      "source": "本地解析 addtoany.com 的 A 记录",
+      "http_trace_https_scope": "local Hangzhou China Mobile direct, 2026-12-22 23:25–2026-12-23 05:00",
+      "stability_rounds": 53,
+      "http_ok": 53,
+      "http_median_ms": 98.5,
+      "http_p90_ms": 108.2,
+      "http_p99_ms": 119.5,
+      "https_ok": 51,
+      "https_median_ms": 267.5,
+      "https_p90_ms": 289.3,
+      "https_p99_ms": 307.9,
+      "worker_e2e_http_204_passed": 3,
+      "worker_e2e_attempts": 3,
+      "worker_e2e_elapsed_ms": [
+        312.9,
+        307.6,
+        275.0
+      ],
+      "speed_5mb_after_0500_mbps": [
+        92.63,
+        79.1
+      ],
+      "notes": "00:44 曾测 79.36/79.39Mbps; 05:01 复测见 speed 字段"
+    },
+    {
+      "ip": "172.66.171.74",
+      "label": "中国香港",
+      "colo_observed": "HKG",
+      "source": "172.66.171.0/24 同段邻居（非 addtoany.com 的 A 记录；经同段扫描发现）",
+      "http_trace_https_scope": "local Hangzhou China Mobile direct, 2026-12-22 23:25–2026-12-23 05:00",
+      "stability_rounds": 50,
+      "http_ok": 50,
+      "http_median_ms": 100.3,
+      "http_p90_ms": 110.2,
+      "http_p99_ms": 119.8,
+      "https_ok": 50,
+      "https_median_ms": 271.8,
+      "https_p90_ms": 289.2,
+      "https_p99_ms": 292.9,
+      "worker_e2e_http_204_passed": 3,
+      "worker_e2e_attempts": 3,
+      "worker_e2e_elapsed_ms": [
+        239.1,
+        257.4,
+        284.0
+      ],
+      "speed_5mb_after_0500_mbps": [
+        69.7,
+        78.55
+      ],
+      "notes": "00:44 曾测 75.66/69.99Mbps; 05:01 复测见 speed 字段"
+    },
+    {
+      "ip": "104.18.33.217",
+      "label": "中国香港",
+      "colo_observed": "HKG",
+      "source": "域名 DNS 挖掘（本地解析 midjourney.com 等）",
+      "http_trace_https_scope": "local Hangzhou China Mobile direct, 2026-12-22 23:25–2026-12-23 05:00",
+      "stability_rounds": 50,
+      "http_ok": 50,
+      "http_median_ms": 96.8,
+      "http_p90_ms": 351.6,
+      "http_p99_ms": 1358.2,
+      "https_ok": 50,
+      "https_median_ms": 260.1,
+      "https_p90_ms": 798.6,
+      "https_p99_ms": 1688.9,
+      "worker_e2e_http_204_passed": 2,
+      "worker_e2e_attempts": 2,
+      "worker_e2e_elapsed_ms": [
+        266.6,
+        830.8
+      ],
+      "speed_5mb_after_0500_mbps": [
+        105.68,
+        106.41
+      ],
+      "notes": "05:01–05:04 同时间复测"
+    },
+    {
+      "ip": "172.64.152.224",
+      "label": "中国香港",
+      "colo_observed": "HKG",
+      "source": "本地解析 vecteezy.com",
+      "http_trace_https_scope": "local Hangzhou China Mobile direct, 2026-12-22 23:25–2026-12-23 05:00",
+      "stability_rounds": 50,
+      "http_ok": 50,
+      "http_median_ms": 99.0,
+      "http_p90_ms": 338.2,
+      "http_p99_ms": 1250.3,
+      "https_ok": 50,
+      "https_median_ms": 261.5,
+      "https_p90_ms": 968.3,
+      "https_p99_ms": 1793.3,
+      "worker_e2e_http_204_passed": 2,
+      "worker_e2e_attempts": 2,
+      "worker_e2e_elapsed_ms": [
+        683.0,
+        385.3
+      ],
+      "speed_5mb_after_0500_mbps": [
+        105.87,
+        100.36
+      ],
+      "notes": "05:01–05:04 同时间复测"
+    },
+    {
+      "ip": "104.18.40.56",
+      "label": "中国香港",
+      "colo_observed": "HKG",
+      "source": "本地解析 hollywoodbets.net",
+      "http_trace_https_scope": "local Hangzhou China Mobile direct, 2026-12-22 23:25–2026-12-23 05:00",
+      "stability_rounds": 50,
+      "http_ok": 50,
+      "http_median_ms": 100.8,
+      "http_p90_ms": 355.4,
+      "http_p99_ms": 1396.4,
+      "https_ok": 50,
+      "https_median_ms": 261.0,
+      "https_p90_ms": 803.4,
+      "https_p99_ms": 5188.9,
+      "worker_e2e_http_204_passed": 2,
+      "worker_e2e_attempts": 2,
+      "worker_e2e_elapsed_ms": [
+        408.3,
+        385.0
+      ],
+      "speed_5mb_after_0500_mbps": [
+        110.27
+      ],
+      "notes": "00:44 受线路拥塞影响曾失败/慢; 05:01–05:04 复测见 speed 字段"
+    },
+    {
+      "ip": "104.18.39.236",
+      "label": "中国香港",
+      "colo_observed": "HKG",
+      "source": "域名 DNS 挖掘（本地解析 scheels.com 等）",
+      "http_trace_https_scope": "local Hangzhou China Mobile direct, 2026-12-22 23:25–2026-12-23 05:00",
+      "stability_rounds": 50,
+      "http_ok": 50,
+      "http_median_ms": 96.0,
+      "http_p90_ms": 325.2,
+      "http_p99_ms": 1378.0,
+      "https_ok": 50,
+      "https_median_ms": 257.1,
+      "https_p90_ms": 681.9,
+      "https_p99_ms": 3043.2,
+      "worker_e2e_http_204_passed": 2,
+      "worker_e2e_attempts": 2,
+      "worker_e2e_elapsed_ms": [
+        459.9,
+        401.3
+      ],
+      "speed_5mb_after_0500_mbps": [
+        104.82
+      ],
+      "notes": "00:44 受线路拥塞影响曾失败/慢; 05:01–05:04 复测见 speed 字段"
+    },
+    {
+      "ip": "104.18.33.5",
+      "label": "中国香港",
+      "colo_observed": "HKG",
+      "source": "新公开源 luckyops/cf-pool（不在原 200 中）",
+      "http_trace_https_scope": "local Hangzhou China Mobile direct, 2026-12-22 23:25–2026-12-23 05:00",
+      "stability_rounds": 56,
+      "http_ok": 56,
+      "http_median_ms": 98.6,
+      "http_p90_ms": 352.6,
+      "http_p99_ms": 1372.6,
+      "https_ok": 56,
+      "https_median_ms": 264.2,
+      "https_p90_ms": 1467.1,
+      "https_p99_ms": 3038.8,
+      "worker_e2e_http_204_passed": 2,
+      "worker_e2e_attempts": 2,
+      "worker_e2e_elapsed_ms": [
+        432.7,
+        373.1
+      ],
+      "speed_5mb_after_0500_mbps": [
+        95.51,
+        103.2
+      ],
+      "notes": "05:01–05:04 同时间复测"
+    },
+    {
+      "ip": "104.18.46.37",
+      "label": "中国香港",
+      "colo_observed": "HKG",
+      "source": "旧稳定池历史候选（不在原 200 中）",
+      "http_trace_https_scope": "local Hangzhou China Mobile direct, 2026-12-22 23:25–2026-12-23 05:00",
+      "stability_rounds": 56,
+      "http_ok": 55,
+      "http_median_ms": 96.9,
+      "http_p90_ms": 367.8,
+      "http_p99_ms": 2635.3,
+      "https_ok": 56,
+      "https_median_ms": 265.4,
+      "https_p90_ms": 892.6,
+      "https_p99_ms": 1913.1,
+      "worker_e2e_http_204_passed": 2,
+      "worker_e2e_attempts": 2,
+      "worker_e2e_elapsed_ms": [
+        230.6,
+        668.6
+      ],
+      "speed_5mb_after_0500_mbps": [
+        90.33,
+        90.62
+      ],
+      "notes": "05:01–05:04 同时间复测"
+    }
+  ],
+  "optional_domains_snapshot_file": "domains-20261223.txt",
+  "domains_snapshot_note": "广州移动 ASN 9808 于 2026-12-23 00:36–00:38 HTTPS 200/HKG 较快的 11 个域名快照；不写入 addresses.txt；域名 DNS/路径会变化，使用前需重新解析和复测。",
+  "verification_scope": {
+    "local": "杭州移动 ASN 56041 direct egress 39.181.5.108; 50–56 stability rounds of fresh HTTP/80 and HTTPS/443 /cdn-cgi/trace requests; cf-ray colo HKG on all successful new-IP traces",
+    "worker_e2e": "temporary Xray 26.10.10, existing VLESS+WS+TLS worker sub.luriy.top, only connect address replaced with candidate IP:443; GET http://www.gstatic.com/generate_204 returned 204",
+    "not_claimed": [
+      "新增 8 个没有宣称广州移动两轮 ping <9ms 或 0% 丢包；夜间 Globalping 广州/湖州探针链路拥塞，严格 <9ms 门槛下本次扫描没有 accepted 新 IP",
+      "吞吐差异主要随时间/线路状态变化（00:44 与 05:01–05:04 结果不同），不是新增 IP 比原 200 快 16–20 倍",
+      "无全天 SLA；公共免费节点未用于本列表；完整边界见本地 REPORT.md"
+    ],
+    "gz_note": "广州移动 ASN 9808 探针在约 02:36 离线；后续夜间扫描改用湖州移动 ASN 56041，两类探针结果分开记录。"
+  }
+}
