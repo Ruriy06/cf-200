@@ -6,8 +6,9 @@
   "addresses_raw": "https://raw.githubusercontent.com/Ruriy06/cf-200/main/addresses.txt",
   "addresses_file": {
     "path": "addresses.txt",
-    "lines": 207,
-    "sha256": "0b5ed68245649ea70df797ea2fdd9fc87fb79d69f5ed5038fe3b8a149d3028d9"
+    "lines": 214,
+    "sha256": "3e29523896b0109d73cf698614e85b440dd6efa57cb77d42328db246d87108f6",
+    "updated": "2026-12-30 22:19 CST"
   },
   "previous_addresses_file": {
     "lines": 208,
@@ -226,27 +227,103 @@
     "tolerance_ms": 50,
     "lazy": false,
     "url": "http://www.gstatic.com/generate_204",
+    "composition": {
+      "香港": 8,
+      "日本": 5,
+      "新加坡": 5,
+      "美国": 3
+    },
+    "member_count": 21,
+    "member_servers_by_region": {
+      "HK": [
+        "172.67.71.136",
+        "172.66.171.74",
+        "172.64.149.71",
+        "172.64.149.28",
+        "172.66.171.172",
+        "104.16.159.75",
+        "104.17.25.160",
+        "104.17.211.175"
+      ],
+      "JP": [
+        "104.21.94.226",
+        "104.21.93.143",
+        "104.21.81.6",
+        "104.21.88.197",
+        "104.21.83.190"
+      ],
+      "SG": [
+        "172.64.151.71",
+        "104.18.45.51",
+        "104.18.46.194",
+        "172.64.152.216",
+        "104.18.40.224"
+      ],
+      "US": [
+        "104.18.10.232",
+        "104.17.237.96",
+        "172.64.190.197"
+      ]
+    },
     "member_servers_whitelist": [
-      "172.66.171.74",
-      "172.66.171.172",
-      "172.64.149.28",
       "172.67.71.136",
+      "172.66.171.74",
       "172.64.149.71",
-      "104.17.25.125",
-      "104.18.39.236",
-      "104.19.61.235",
-      "104.17.106.53",
-      "104.17.25.225",
-      "104.19.151.160",
-      "104.16.254.97",
-      "104.17.161.36",
-      "104.17.61.81",
-      "104.17.104.14",
-      "104.17.170.126",
-      "104.19.151.76",
-      "104.17.53.80",
-      "104.17.171.0"
+      "172.64.149.28",
+      "172.66.171.172",
+      "104.16.159.75",
+      "104.17.25.160",
+      "104.17.211.175",
+      "104.21.94.226",
+      "104.21.93.143",
+      "104.21.81.6",
+      "104.21.88.197",
+      "104.21.83.190",
+      "172.64.151.71",
+      "104.18.45.51",
+      "104.18.46.194",
+      "172.64.152.216",
+      "104.18.40.224",
+      "104.18.10.232",
+      "104.17.237.96",
+      "172.64.190.197"
     ],
-    "note": "Clash Verge emila profile enhancement script sRbpn614wvni.js; first 5 are fast, remaining are fallback; script also filters dead servers."
+    "note": "Replaced previous 19-member group (5 fast + 14 fallback, several high latency). Exactly 21 members: HK8 + JP5 + SG5 + US3. Installed in emila enhancement script sRbpn614wvni.js and raw profile; mihomo -t passed; live runtime hot-reloaded via controller PUT /configs; runtime GET /proxies confirmed group.all length 21 and 🚀 节点选择.now = ⚡ 高速低延迟. Selection of regional candidates used controller GET /proxies/{name}/delay; because China Mobile evening/Worker intermittently causes timeouts, final single round 2026-12-30 22:20 still had some timeouts/1198ms on non-HK nodes; not guaranteed all tests <1000ms. Details in D:/a2/cfdata-20261230/data/delay-tests-*.json."
+  },
+  "japan_nrt_additions": {
+    "commit_1": "0571bddc64c5ff2bbfa0b58406de34660ce32764",
+    "commit_2": "25359ab32841d92c7a13fcb52369bdd3989df68a",
+    "added_ips": [
+      "104.21.94.226",
+      "104.21.95.211",
+      "104.21.93.143",
+      "104.21.81.6",
+      "104.21.88.197",
+      "104.21.91.66",
+      "104.21.83.190"
+    ],
+    "selected_in_group": [
+      "104.21.94.226",
+      "104.21.93.143",
+      "104.21.81.6",
+      "104.21.88.197",
+      "104.21.83.190"
+    ],
+    "backup_not_in_group": [
+      "104.21.95.211",
+      "104.21.91.66"
+    ],
+    "source": "CFData-WEB v2.0.2 official -dc NRT random 6534 samples (delay150 & delay300) + nsb -dc NRT over 1769-IP pool; candidate datacenter NRT at scan time"
+  },
+  "followup_20261230_22": {
+    "reason_for_user_high_latency_observation": "previous group included 14 fallback HK/US nodes; runtime history at 21:58 showed some 600–5000ms/0ms/timeout; also testing all members concurrently on evening China Mobile/Cloudflare Worker line adds jitter",
+    "action": "group reduced/replaced to requested regional composition 8/5/5/3; new JP nodes added and tested; runtime reloaded",
+    "measured_files": [
+      "delay-tests-regional-2210.json",
+      "delay-tests-robustness-2214.json",
+      "delay-tests-hk-extra-2216.json",
+      "delay-tests-jp7-3rounds-2218.json",
+      "delay-tests-final-group21.json"
+    ]
   }
 }
