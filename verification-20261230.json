@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "local_probe": "Hangzhou, China Mobile direct egress (39.181.5.112 at test time)",
+  "github_repo": "https://github.com/Ruriy06/cf-200",
+  "addresses_raw": "https://raw.githubusercontent.com/Ruriy06/cf-200/main/addresses.txt",
+  "addresses_file": {
+    "path": "addresses.txt",
+    "lines": 207,
+    "sha256": "0b5ed68245649ea70df797ea2fdd9fc87fb79d69f5ed5038fe3b8a149d3028d9"
+  },
+  "previous_addresses_file": {
+    "lines": 208,
+    "sha256": "669f9197a2fe631d9e11ccbd2d06545673753f9c3db57db947870e0f9ddf52f2",
+    "date": "2026-12-23"
+  },
+  "changes": {
+    "removed_dead_cf200": [
+      "104.19.246.117",
+      "172.64.100.30",
+      "172.65.211.29",
+      "172.65.255.159"
+    ],
+    "added_fast_cf200": [
+      "172.64.149.28",
+      "172.64.149.71",
+      "172.67.71.136"
+    ],
+    "added_region_label": "中国香港",
+    "optional_fast_file": "fast-20261230.txt"
+  },
+  "dead_nodes_found_by_xray": [
+    {
+      "name": "美国 14",
+      "server": "104.19.246.117",
+      "category": "US",
+      "in_cf200": true,
+      "passes": [
+        "no_http_response",
+        "no_http_response",
+        "no_http_response"
+      ]
+    },
+    {
+      "name": "美国 20",
+      "server": "172.64.100.30",
+      "category": "US",
+      "in_cf200": true,
+      "passes": [
+        "no_http_response",
+        "no_http_response",
+        "no_http_response"
+      ]
+    },
+    {
+      "name": "美国 65",
+      "server": "172.65.211.29",
+      "category": "US",
+      "in_cf200": true,
+      "passes": [
+        "no_http_response",
+        "no_http_response",
+        "no_http_response"
+      ]
+    },
+    {
+      "name": "美国 90",
+      "server": "172.65.255.159",
+      "category": "US",
+      "in_cf200": true,
+      "passes": [
+        "no_http_response",
+        "no_http_response",
+        "no_http_response"
+      ]
+    },
+    {
+      "name": "优选 | markmonitor.com",
+      "server": "markmonitor.com",
+      "category": "优选域名",
+      "in_cf200": false,
+      "passes": [
+        "http_503",
+        "http_503",
+        "http_503"
+      ]
+    },
+    {
+      "name": "优选 | 三网 | cloudflare.seeck.cn",
+      "server": "cloudflare.seeck.cn",
+      "category": "优选域名",
+      "in_cf200": false,
+      "passes": [
+        "no_http_response",
+        "no_http_response",
+        "no_http_response"
+      ]
+    }
+  ],
+  "xray_end_to_end": {
+    "profile_nodes": 313,
+    "passed": 307,
+    "failed": 6,
+    "failed_in_cf200": 4,
+    "failed_in_other_worker_sources": 2,
+    "method": "temporary Xray 26.10.10, VLESS+WS+TLS via sub.luriy.top, GET http://www.gstatic.com/generate_204 expected 204, 6s timeout, failed candidates retried twice (3 attempts total)",
+    "note": "4 failed cf-200 IPs removed from addresses.txt; 2 failed preferred domains markmonitor.com and cloudflare.seeck.cn come from other Worker ADD sources and are filtered by the local Clash emila enhancement script."
+  },
+  "cfdata_web": {
+    "version": "v2.0.2",
+    "binary_url": "https://github.com/PoemMisty/CFData-WEB/releases/tag/v2.0.2",
+    "binary_sha256_verified": "2e7fa5f0a1379b9641a721a0f2ef7a7de350f72b862c7849aa0a43b8ac830e4d",
+    "exit_measurement": "2026-12-30 20:56–21:10 Asia/Shanghai",
+    "scan_and_speed_network": "local direct Hangzhou China Mobile (no proxy for scan/speed; -proxy only for management data)",
+    "rounds": [
+      {
+        "name": "nsb-main-1769",
+        "file": "current 278 + lolo810/cfdata-results 50 + old official pool 1653 (unique)",
+        "count": 1769,
+        "note": "latency phase passed 200ms threshold; top candidates speed-tested in 3 chunks with 10MB HTTPS download at 2 speed threads; result limit per run 20 unless split"
+      },
+      {
+        "name": "nsb-neighbor-762",
+        "file": "all IPs in 172.64.149.0/24, 172.66.171.0/24, 172.67.71.0/24",
+        "count": 762,
+        "note": "none produced a new fast result; top20 mainly 180–198ms LAX/SEA"
+      },
+      {
+        "name": "official-6534",
+        "file": "CFData official IPv4 database (baipiao.eu.org/cloudflare/ips-v4), one random IP per /24",
+        "count": 6534,
+        "note": "scan threshold 60ms; HKG detailed-test candidates 28, top20 speed-tested; only 172.64.149.28 was fast (already known pattern)"
+      },
+      {
+        "name": "nsb-fresh-618",
+        "file": "new official IPs from fresh 2026-12-30 public preferred-IP lists not in prior pool",
+        "count": 618,
+        "note": "top20 by CFData latency speed-tested; no fast result (mostly rate limited/failed)"
+      }
+    ],
+    "fast_result_count": 5,
+    "fast_results": [
+      {
+        "ip": "172.66.171.74",
+        "added": "2026-12-23",
+        "cfdata_latency_ms": [
+          42,
+          42,
+          45
+        ],
+        "cfdata_speed_MBps": [
+          13.76,
+          13.28,
+          12.78
+        ],
+        "xray_e2e_best_ms": 307.7,
+        "egress": "114.94.58.55 China Telecom"
+      },
+      {
+        "ip": "172.66.171.172",
+        "added": "2026-12-23",
+        "cfdata_latency_ms": [
+          43,
+          43,
+          40
+        ],
+        "cfdata_speed_MBps": [
+          10.56,
+          12.51,
+          18.98
+        ],
+        "xray_e2e_best_ms": 339.5,
+        "egress": "114.94.58.55 China Telecom"
+      },
+      {
+        "ip": "172.64.149.28",
+        "added": "2026-12-30",
+        "cfdata_latency_ms": [
+          42,
+          43,
+          42
+        ],
+        "cfdata_speed_MBps": [
+          11.84,
+          15.75
+        ],
+        "xray_e2e_best_ms": 441.4,
+        "egress": "114.94.58.49 China Telecom"
+      },
+      {
+        "ip": "172.67.71.136",
+        "added": "2026-12-30",
+        "cfdata_latency_ms": [
+          42,
+          42
+        ],
+        "cfdata_speed_MBps": [
+          12.15,
+          11.77
+        ],
+        "xray_e2e_best_ms": 441.4,
+        "egress": "114.94.58.50 China Telecom"
+      },
+      {
+        "ip": "172.64.149.71",
+        "added": "2026-12-30",
+        "cfdata_latency_ms": [
+          42,
+          43
+        ],
+        "cfdata_speed_MBps": [
+          11.33,
+          10.69
+        ],
+        "xray_e2e_best_ms": 443.2,
+        "egress": "114.94.58.50 China Telecom"
+      }
+    ],
+    "interpretation": "From this Hangzhou China Mobile line at 2026-12-30 ~21:00, only the 5 listed IPs gave high throughput (roughly 10.6–19.0 MB/s, about 85–150 Mbps) and ~42–43ms TCP latency; they egress through China Telecom (114.94.58.x). Most other Cloudflare HKG IPs had 36–200ms TCP latency but very low download speed (0.01–0.94 MB/s) or speed-test failure/rate-limit under the same test at that time. This is a time-of-day/route snapshot, not a permanent ranking.",
+    "caveats": "CFData-WEB speed tests after the first several tests produced rate-limit errors; low/失败 speeds for other IPs may be affected by 10MB test size, 2-thread share and time-of-day congestion. No new fast IP was found beyond the five. The local network has dynamic egress; tests early on 2026-12-23 (see verification-20261223.json) showed some other IPs fast at 05:00, showing time dependence."
+  },
+  "local_clash_group": {
+    "name": "⚡ 高速低延迟",
+    "type": "url-test",
+    "interval_seconds": 3600,
+    "tolerance_ms": 50,
+    "lazy": false,
+    "url": "http://www.gstatic.com/generate_204",
+    "member_servers_whitelist": [
+      "172.66.171.74",
+      "172.66.171.172",
+      "172.64.149.28",
+      "172.67.71.136",
+      "172.64.149.71",
+      "104.17.25.125",
+      "104.18.39.236",
+      "104.19.61.235",
+      "104.17.106.53",
+      "104.17.25.225",
+      "104.19.151.160",
+      "104.16.254.97",
+      "104.17.161.36",
+      "104.17.61.81",
+      "104.17.104.14",
+      "104.17.170.126",
+      "104.19.151.76",
+      "104.17.53.80",
+      "104.17.171.0"
+    ],
+    "note": "Clash Verge emila profile enhancement script sRbpn614wvni.js; first 5 are fast, remaining are fallback; script also filters dead servers."
+  }
+}
