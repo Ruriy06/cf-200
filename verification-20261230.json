@@ -6,9 +6,15 @@
   "addresses_raw": "https://raw.githubusercontent.com/Ruriy06/cf-200/main/addresses.txt",
   "addresses_file": {
     "path": "addresses.txt",
-    "lines": 214,
-    "sha256": "3e29523896b0109d73cf698614e85b440dd6efa57cb77d42328db246d87108f6",
-    "updated": "2026-12-30 22:19 CST"
+    "lines": 234,
+    "sha256": "14591682b2cb0f932575a79708d0e6c9743ac6a5a901cb0d032dd59231f54b3a",
+    "updated": "2026-12-30 23:21 CST",
+    "composition": {
+      "中国香港": 130,
+      "日本": 7,
+      "新加坡": 1,
+      "美国": 96
+    }
   },
   "previous_addresses_file": {
     "lines": 208,
@@ -236,14 +242,14 @@
     "member_count": 21,
     "member_servers_by_region": {
       "HK": [
-        "172.66.171.74",
-        "172.66.171.172",
-        "172.64.149.28",
-        "172.67.71.136",
+        "172.64.151.134",
+        "172.66.170.189",
+        "172.64.148.119",
         "172.64.149.71",
-        "104.18.33.217",
-        "104.17.170.158",
-        "172.64.147.226"
+        "172.64.149.28",
+        "172.67.72.176",
+        "172.66.169.189",
+        "172.67.72.65"
       ],
       "JP": [
         "104.21.94.226",
@@ -253,10 +259,10 @@
         "104.21.83.190"
       ],
       "SG": [
+        "172.64.149.103",
         "172.64.148.17",
         "104.18.32.115",
         "172.64.147.251",
-        "172.64.151.71",
         "104.18.46.194"
       ],
       "US": [
@@ -266,29 +272,29 @@
       ]
     },
     "member_servers_whitelist": [
-      "172.66.171.74",
-      "172.66.171.172",
-      "172.64.149.28",
-      "172.67.71.136",
+      "172.64.151.134",
+      "172.66.170.189",
+      "172.64.148.119",
       "172.64.149.71",
-      "104.18.33.217",
-      "104.17.170.158",
-      "172.64.147.226",
+      "172.64.149.28",
+      "172.67.72.176",
+      "172.66.169.189",
+      "172.67.72.65",
       "104.21.94.226",
       "104.21.81.6",
       "104.21.88.197",
       "104.21.91.66",
       "104.21.83.190",
+      "172.64.149.103",
       "172.64.148.17",
       "104.18.32.115",
       "172.64.147.251",
-      "172.64.151.71",
       "104.18.46.194",
       "104.18.10.232",
       "104.17.237.96",
       "172.64.190.197"
     ],
-    "note": "Final revised group: exactly 21 members (HK8 JP5 SG5 US3); includes additional sequential controller tests. HK: 5 CT fast + 104.18.33.217/104.17.170.158/172.64.147.226; SG: SG10/13/4/16/2; JP: best 5 of 7 by combined rounds. mihomo -t passed; hot-reloaded; runtime GET /proxies confirmed 21 members, node-select now group and group now 中国香港 109. Evening line/Worker still causes intermittent >1000ms/timeouts especially JP, not guaranteed all tests <1000ms."
+    "note": "Final after deep scan 2026-12-30 23:20: HK8 are top 8 by 2-round 5MB speed among old fast5 + 19 new fast-route HK IPs; SG adds new SIN-colo fast-route 172.64.149.103; JP5/US3 unchanged. mihomo -t passed; hot-reloaded; runtime group 21; auto URL test currently picked 日本 7 at 52ms."
   },
   "japan_nrt_additions": {
     "commit_1": "0571bddc64c5ff2bbfa0b58406de34660ce32764",
@@ -331,5 +337,654 @@
       "delay-tests-jp7-2rounds-seq-2246.json",
       "delay-tests-final-revised-group21-2252.json"
     ]
+  },
+  "deep_scan_20261230_23": {
+    "commit_new_ips": "7538db8c46cecf68d151d24b4c0ff7e4708dd584",
+    "candidate_universe": {
+      "total": 25738,
+      "fresh_public": 830,
+      "oldpool_not_in_current": 1280,
+      "official_random": 23628,
+      "excluded": "all IP servers already in current 318-node subscription or cf-200 214 addresses"
+    },
+    "tcp_latency_scan": {
+      "targets": 25738,
+      "alive": 5633,
+      "timeout_s": 1.2,
+      "workers": 400,
+      "elapsed_s": 64.8,
+      "source_file": "tcp-latency.json"
+    },
+    "tls_trace": {
+      "tested": 5633,
+      "ok": 4484,
+      "colo_counts": {
+        "LAX": 2320,
+        "HKG": 1414,
+        "SEA": 388,
+        "LHR": 281,
+        "SJC": 46,
+        "FRA": 16,
+        "IAD": 4,
+        "ORD": 3,
+        "HAM": 4,
+        "VIE": 2,
+        "None": 6
+      },
+      "note": "No JP(NRT/KIX/FUK/OKA) or SIN candidates among new pool traces"
+    },
+    "latency_sorted_shortlists_by_trace_total_ms": {
+      "HK_top50": {
+        "count": 50,
+        "range_ms": [
+          798.7,
+          1338.1
+        ]
+      },
+      "US_top20": {
+        "count": 20,
+        "range_ms": [
+          932.1,
+          1060.6
+        ]
+      },
+      "JP": 0,
+      "SG": 0
+    },
+    "sequential_speed_test_of_shortlists": {
+      "method": "direct TLS to candidate IP:443,SNI/Host speed.cloudflare.com, /__down?bytes=3000000-5000000, sequential, max 3-6s, random nonce",
+      "HK50": {
+        "tested": 50,
+        "ok": 0
+      },
+      "US20": {
+        "tested": 20,
+        "ok": 0
+      },
+      "note": "None completed a 3MB download within 3s; ordinary China Mobile night route was severely slow. Results: data/harvest-2300/speed-total-results.json"
+    },
+    "egress_fingerprint_discovery": {
+      "normal_cm_egress": "39.181.5.112",
+      "scanned": {
+        "base_3_24": 762,
+        "neighbors_offset1_6_24": 1524,
+        "neighbors_offset2_3_12_24": 3048
+      },
+      "new_fast_route_nodes": [
+        {
+          "ip": "172.64.151.134",
+          "region": "中国香港",
+          "round1_mbps": 92.34,
+          "round1_ok": true,
+          "round2_mbps": 73.37,
+          "round2_ok": true,
+          "avg_mbps": 82.86,
+          "avg_MBps": 10.36,
+          "worker_e2e_ms": 1324.0,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.66.170.189",
+          "region": "中国香港",
+          "round1_mbps": 73.4,
+          "round1_ok": true,
+          "round2_mbps": 78.85,
+          "round2_ok": true,
+          "avg_mbps": 76.12,
+          "avg_MBps": 9.52,
+          "worker_e2e_ms": 467.3,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.148.119",
+          "region": "中国香港",
+          "round1_mbps": 74.14,
+          "round1_ok": true,
+          "round2_mbps": 67.32,
+          "round2_ok": true,
+          "avg_mbps": 70.73,
+          "avg_MBps": 8.84,
+          "worker_e2e_ms": 528.7,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.72.176",
+          "region": "中国香港",
+          "round1_mbps": 71.02,
+          "round1_ok": true,
+          "round2_mbps": 42.83,
+          "round2_ok": true,
+          "avg_mbps": 56.92,
+          "avg_MBps": 7.12,
+          "worker_e2e_ms": 380.5,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.66.169.189",
+          "region": "中国香港",
+          "round1_mbps": 68.29,
+          "round1_ok": true,
+          "round2_mbps": 37.89,
+          "round2_ok": true,
+          "avg_mbps": 53.09,
+          "avg_MBps": 6.64,
+          "worker_e2e_ms": 1328.5,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.72.65",
+          "region": "中国香港",
+          "round1_mbps": 60.27,
+          "round1_ok": true,
+          "round2_mbps": 43.0,
+          "round2_ok": true,
+          "avg_mbps": 51.64,
+          "avg_MBps": 6.45,
+          "worker_e2e_ms": 1330.1,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.74.13",
+          "region": "中国香港",
+          "round1_mbps": 32.73,
+          "round1_ok": true,
+          "round2_mbps": 68.05,
+          "round2_ok": true,
+          "avg_mbps": 50.39,
+          "avg_MBps": 6.3,
+          "worker_e2e_ms": 372.7,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.74.42",
+          "region": "中国香港",
+          "round1_mbps": 36.04,
+          "round1_ok": true,
+          "round2_mbps": 60.76,
+          "round2_ok": true,
+          "avg_mbps": 48.4,
+          "avg_MBps": 6.05,
+          "worker_e2e_ms": 456.7,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.68.176",
+          "region": "中国香港",
+          "round1_mbps": 46.97,
+          "round1_ok": true,
+          "round2_mbps": 44.63,
+          "round2_ok": true,
+          "avg_mbps": 45.8,
+          "avg_MBps": 5.72,
+          "worker_e2e_ms": 444.5,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.147.170",
+          "region": "中国香港",
+          "round1_mbps": 32.56,
+          "round1_ok": true,
+          "round2_mbps": 46.92,
+          "round2_ok": true,
+          "avg_mbps": 39.74,
+          "avg_MBps": 4.97,
+          "worker_e2e_ms": 404.3,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.71.239",
+          "region": "中国香港",
+          "round1_mbps": 46.83,
+          "round1_ok": true,
+          "round2_mbps": 25.99,
+          "round2_ok": true,
+          "avg_mbps": 36.41,
+          "avg_MBps": 4.55,
+          "worker_e2e_ms": 546.9,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.148.9",
+          "region": "中国香港",
+          "round1_mbps": 38.71,
+          "round1_ok": true,
+          "round2_mbps": 31.64,
+          "round2_ok": true,
+          "avg_mbps": 35.17,
+          "avg_MBps": 4.4,
+          "worker_e2e_ms": 449.6,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.69.198",
+          "region": "中国香港",
+          "round1_mbps": 38.94,
+          "round1_ok": true,
+          "round2_mbps": 30.29,
+          "round2_ok": true,
+          "avg_mbps": 34.61,
+          "avg_MBps": 4.33,
+          "worker_e2e_ms": 399.2,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.71.99",
+          "region": "中国香港",
+          "round1_mbps": 26.29,
+          "round1_ok": true,
+          "round2_mbps": 36.32,
+          "round2_ok": true,
+          "avg_mbps": 31.3,
+          "avg_MBps": 3.91,
+          "worker_e2e_ms": 456.2,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.149.103",
+          "region": "新加坡",
+          "round1_mbps": 9.72,
+          "round1_ok": true,
+          "round2_mbps": 24.12,
+          "round2_ok": true,
+          "avg_mbps": 16.92,
+          "avg_MBps": 2.12,
+          "worker_e2e_ms": 2364.8,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.151.47",
+          "region": "中国香港",
+          "round1_mbps": 11.46,
+          "round1_ok": true,
+          "round2_mbps": null,
+          "round2_ok": false,
+          "avg_mbps": 11.46,
+          "avg_MBps": 1.43,
+          "worker_e2e_ms": 558.6,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.70.150",
+          "region": "中国香港",
+          "round1_mbps": 9.09,
+          "round1_ok": true,
+          "round2_mbps": null,
+          "round2_ok": false,
+          "avg_mbps": 9.09,
+          "avg_MBps": 1.14,
+          "worker_e2e_ms": 456.8,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.73.228",
+          "region": "中国香港",
+          "round1_mbps": 7.36,
+          "round1_ok": true,
+          "round2_mbps": null,
+          "round2_ok": false,
+          "avg_mbps": 7.36,
+          "avg_MBps": 0.92,
+          "worker_e2e_ms": 1652.2,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.71.142",
+          "region": "中国香港",
+          "round1_mbps": 6.0,
+          "round1_ok": true,
+          "round2_mbps": 5.93,
+          "round2_ok": true,
+          "avg_mbps": 5.96,
+          "avg_MBps": 0.75,
+          "worker_e2e_ms": 730.1,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.69.108",
+          "region": "中国香港",
+          "round1_mbps": null,
+          "round1_ok": false,
+          "round2_mbps": null,
+          "round2_ok": false,
+          "avg_mbps": null,
+          "avg_MBps": null,
+          "worker_e2e_ms": 903.7,
+          "worker_e2e_ok": true
+        }
+      ],
+      "all_20_worker_e2e_pass": true,
+      "speed_test_method": "direct 5MB sequential, 2 rounds, 1.2s pause; Mbps values",
+      "files": [
+        "egress-neighbors.json",
+        "egress-neigh-expand1.json",
+        "egress-neigh-expand2.json",
+        "speed-ct-new-4.json",
+        "speed-ct-expand1.json",
+        "speed-ct-expand2.json",
+        "speed-fastpool-r1.json",
+        "speed-fastpool-r2.json"
+      ]
+    },
+    "final_group": {
+      "date": "2026-12-30",
+      "time": "23:22 Asia/Shanghai",
+      "group": "⚡ 高速低延迟",
+      "type": "url-test",
+      "url": "http://www.gstatic.com/generate_204",
+      "interval_seconds": 3600,
+      "tolerance_ms": 50,
+      "lazy": false,
+      "composition": {
+        "HK": 8,
+        "JP": 5,
+        "SG": 5,
+        "US": 3
+      },
+      "member_servers_by_region": {
+        "HK": [
+          "172.64.151.134",
+          "172.66.170.189",
+          "172.64.148.119",
+          "172.64.149.71",
+          "172.64.149.28",
+          "172.67.72.176",
+          "172.66.169.189",
+          "172.67.72.65"
+        ],
+        "JP": [
+          "104.21.94.226",
+          "104.21.81.6",
+          "104.21.88.197",
+          "104.21.91.66",
+          "104.21.83.190"
+        ],
+        "SG": [
+          "172.64.149.103",
+          "172.64.148.17",
+          "104.18.32.115",
+          "172.64.147.251",
+          "104.18.46.194"
+        ],
+        "US": [
+          "104.18.10.232",
+          "104.17.237.96",
+          "172.64.190.197"
+        ]
+      },
+      "new_quality_ips_added": [
+        "172.64.151.134",
+        "172.66.170.189",
+        "172.64.148.119",
+        "172.67.72.176",
+        "172.66.169.189",
+        "172.67.72.65",
+        "172.67.74.13",
+        "172.67.74.42",
+        "172.67.68.176",
+        "172.64.147.170",
+        "172.67.71.239",
+        "172.64.148.9",
+        "172.67.69.198",
+        "172.67.71.99",
+        "172.64.149.103",
+        "172.64.151.47",
+        "172.67.70.150",
+        "172.67.73.228",
+        "172.67.71.142",
+        "172.67.69.108"
+      ],
+      "new_ip_measurements": [
+        {
+          "ip": "172.64.151.134",
+          "region": "中国香港",
+          "round1_mbps": 92.34,
+          "round1_ok": true,
+          "round2_mbps": 73.37,
+          "round2_ok": true,
+          "avg_mbps": 82.86,
+          "avg_MBps": 10.36,
+          "worker_e2e_ms": 1324.0,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.66.170.189",
+          "region": "中国香港",
+          "round1_mbps": 73.4,
+          "round1_ok": true,
+          "round2_mbps": 78.85,
+          "round2_ok": true,
+          "avg_mbps": 76.12,
+          "avg_MBps": 9.52,
+          "worker_e2e_ms": 467.3,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.148.119",
+          "region": "中国香港",
+          "round1_mbps": 74.14,
+          "round1_ok": true,
+          "round2_mbps": 67.32,
+          "round2_ok": true,
+          "avg_mbps": 70.73,
+          "avg_MBps": 8.84,
+          "worker_e2e_ms": 528.7,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.72.176",
+          "region": "中国香港",
+          "round1_mbps": 71.02,
+          "round1_ok": true,
+          "round2_mbps": 42.83,
+          "round2_ok": true,
+          "avg_mbps": 56.92,
+          "avg_MBps": 7.12,
+          "worker_e2e_ms": 380.5,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.66.169.189",
+          "region": "中国香港",
+          "round1_mbps": 68.29,
+          "round1_ok": true,
+          "round2_mbps": 37.89,
+          "round2_ok": true,
+          "avg_mbps": 53.09,
+          "avg_MBps": 6.64,
+          "worker_e2e_ms": 1328.5,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.72.65",
+          "region": "中国香港",
+          "round1_mbps": 60.27,
+          "round1_ok": true,
+          "round2_mbps": 43.0,
+          "round2_ok": true,
+          "avg_mbps": 51.64,
+          "avg_MBps": 6.45,
+          "worker_e2e_ms": 1330.1,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.74.13",
+          "region": "中国香港",
+          "round1_mbps": 32.73,
+          "round1_ok": true,
+          "round2_mbps": 68.05,
+          "round2_ok": true,
+          "avg_mbps": 50.39,
+          "avg_MBps": 6.3,
+          "worker_e2e_ms": 372.7,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.74.42",
+          "region": "中国香港",
+          "round1_mbps": 36.04,
+          "round1_ok": true,
+          "round2_mbps": 60.76,
+          "round2_ok": true,
+          "avg_mbps": 48.4,
+          "avg_MBps": 6.05,
+          "worker_e2e_ms": 456.7,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.68.176",
+          "region": "中国香港",
+          "round1_mbps": 46.97,
+          "round1_ok": true,
+          "round2_mbps": 44.63,
+          "round2_ok": true,
+          "avg_mbps": 45.8,
+          "avg_MBps": 5.72,
+          "worker_e2e_ms": 444.5,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.147.170",
+          "region": "中国香港",
+          "round1_mbps": 32.56,
+          "round1_ok": true,
+          "round2_mbps": 46.92,
+          "round2_ok": true,
+          "avg_mbps": 39.74,
+          "avg_MBps": 4.97,
+          "worker_e2e_ms": 404.3,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.71.239",
+          "region": "中国香港",
+          "round1_mbps": 46.83,
+          "round1_ok": true,
+          "round2_mbps": 25.99,
+          "round2_ok": true,
+          "avg_mbps": 36.41,
+          "avg_MBps": 4.55,
+          "worker_e2e_ms": 546.9,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.148.9",
+          "region": "中国香港",
+          "round1_mbps": 38.71,
+          "round1_ok": true,
+          "round2_mbps": 31.64,
+          "round2_ok": true,
+          "avg_mbps": 35.17,
+          "avg_MBps": 4.4,
+          "worker_e2e_ms": 449.6,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.69.198",
+          "region": "中国香港",
+          "round1_mbps": 38.94,
+          "round1_ok": true,
+          "round2_mbps": 30.29,
+          "round2_ok": true,
+          "avg_mbps": 34.61,
+          "avg_MBps": 4.33,
+          "worker_e2e_ms": 399.2,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.71.99",
+          "region": "中国香港",
+          "round1_mbps": 26.29,
+          "round1_ok": true,
+          "round2_mbps": 36.32,
+          "round2_ok": true,
+          "avg_mbps": 31.3,
+          "avg_MBps": 3.91,
+          "worker_e2e_ms": 456.2,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.149.103",
+          "region": "新加坡",
+          "round1_mbps": 9.72,
+          "round1_ok": true,
+          "round2_mbps": 24.12,
+          "round2_ok": true,
+          "avg_mbps": 16.92,
+          "avg_MBps": 2.12,
+          "worker_e2e_ms": 2364.8,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.64.151.47",
+          "region": "中国香港",
+          "round1_mbps": 11.46,
+          "round1_ok": true,
+          "round2_mbps": null,
+          "round2_ok": false,
+          "avg_mbps": 11.46,
+          "avg_MBps": 1.43,
+          "worker_e2e_ms": 558.6,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.70.150",
+          "region": "中国香港",
+          "round1_mbps": 9.09,
+          "round1_ok": true,
+          "round2_mbps": null,
+          "round2_ok": false,
+          "avg_mbps": 9.09,
+          "avg_MBps": 1.14,
+          "worker_e2e_ms": 456.8,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.73.228",
+          "region": "中国香港",
+          "round1_mbps": 7.36,
+          "round1_ok": true,
+          "round2_mbps": null,
+          "round2_ok": false,
+          "avg_mbps": 7.36,
+          "avg_MBps": 0.92,
+          "worker_e2e_ms": 1652.2,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.71.142",
+          "region": "中国香港",
+          "round1_mbps": 6.0,
+          "round1_ok": true,
+          "round2_mbps": 5.93,
+          "round2_ok": true,
+          "avg_mbps": 5.96,
+          "avg_MBps": 0.75,
+          "worker_e2e_ms": 730.1,
+          "worker_e2e_ok": true
+        },
+        {
+          "ip": "172.67.69.108",
+          "region": "中国香港",
+          "round1_mbps": null,
+          "round1_ok": false,
+          "round2_mbps": null,
+          "round2_ok": false,
+          "avg_mbps": null,
+          "avg_MBps": null,
+          "worker_e2e_ms": 903.7,
+          "worker_e2e_ok": true
+        }
+      ],
+      "note": "HK8 were chosen by 2-round 5MB sequential speed average among existing 5 fast + 19 new fast-route HK IPs; 172.64.149.103 is the new SIN-colo fast-route node; JP5/US3 unchanged; all 20 new IPs remain in addresses.txt."
+    },
+    "runtime_verification": {
+      "mihomo_t": "passed",
+      "hot_reload_http": 204,
+      "runtime_proxies": 334,
+      "group_members": 21,
+      "group_now_at_23:26": "日本 7 (52ms)",
+      "node_select_now": "⚡ 高速低延迟",
+      "note": "new fast HK nodes measured 55–73ms in auto URL test; new SIN 172.64.149.103 1096ms in that concurrent run; old SG/JP intermittent zero–timeout remain due to evening line"
+    }
   }
 }
