@@ -236,28 +236,28 @@
     "member_count": 21,
     "member_servers_by_region": {
       "HK": [
-        "172.67.71.136",
         "172.66.171.74",
-        "172.64.149.71",
-        "172.64.149.28",
         "172.66.171.172",
-        "104.16.159.75",
-        "104.17.25.160",
-        "104.17.211.175"
+        "172.64.149.28",
+        "172.67.71.136",
+        "172.64.149.71",
+        "104.18.33.217",
+        "104.17.170.158",
+        "172.64.147.226"
       ],
       "JP": [
         "104.21.94.226",
-        "104.21.93.143",
         "104.21.81.6",
         "104.21.88.197",
+        "104.21.91.66",
         "104.21.83.190"
       ],
       "SG": [
+        "172.64.148.17",
+        "104.18.32.115",
+        "172.64.147.251",
         "172.64.151.71",
-        "104.18.45.51",
-        "104.18.46.194",
-        "172.64.152.216",
-        "104.18.40.224"
+        "104.18.46.194"
       ],
       "US": [
         "104.18.10.232",
@@ -266,29 +266,29 @@
       ]
     },
     "member_servers_whitelist": [
-      "172.67.71.136",
       "172.66.171.74",
-      "172.64.149.71",
-      "172.64.149.28",
       "172.66.171.172",
-      "104.16.159.75",
-      "104.17.25.160",
-      "104.17.211.175",
+      "172.64.149.28",
+      "172.67.71.136",
+      "172.64.149.71",
+      "104.18.33.217",
+      "104.17.170.158",
+      "172.64.147.226",
       "104.21.94.226",
-      "104.21.93.143",
       "104.21.81.6",
       "104.21.88.197",
+      "104.21.91.66",
       "104.21.83.190",
+      "172.64.148.17",
+      "104.18.32.115",
+      "172.64.147.251",
       "172.64.151.71",
-      "104.18.45.51",
       "104.18.46.194",
-      "172.64.152.216",
-      "104.18.40.224",
       "104.18.10.232",
       "104.17.237.96",
       "172.64.190.197"
     ],
-    "note": "Replaced previous 19-member group (5 fast + 14 fallback, several high latency). Exactly 21 members: HK8 + JP5 + SG5 + US3. Installed in emila enhancement script sRbpn614wvni.js and raw profile; mihomo -t passed; live runtime hot-reloaded via controller PUT /configs; runtime GET /proxies confirmed group.all length 21 and 🚀 节点选择.now = ⚡ 高速低延迟. Selection of regional candidates used controller GET /proxies/{name}/delay; because China Mobile evening/Worker intermittently causes timeouts, final single round 2026-12-30 22:20 still had some timeouts/1198ms on non-HK nodes; not guaranteed all tests <1000ms. Details in D:/a2/cfdata-20261230/data/delay-tests-*.json."
+    "note": "Final revised group: exactly 21 members (HK8 JP5 SG5 US3); includes additional sequential controller tests. HK: 5 CT fast + 104.18.33.217/104.17.170.158/172.64.147.226; SG: SG10/13/4/16/2; JP: best 5 of 7 by combined rounds. mihomo -t passed; hot-reloaded; runtime GET /proxies confirmed 21 members, node-select now group and group now 中国香港 109. Evening line/Worker still causes intermittent >1000ms/timeouts especially JP, not guaranteed all tests <1000ms."
   },
   "japan_nrt_additions": {
     "commit_1": "0571bddc64c5ff2bbfa0b58406de34660ce32764",
@@ -304,26 +304,32 @@
     ],
     "selected_in_group": [
       "104.21.94.226",
-      "104.21.93.143",
       "104.21.81.6",
       "104.21.88.197",
+      "104.21.91.66",
       "104.21.83.190"
     ],
     "backup_not_in_group": [
       "104.21.95.211",
-      "104.21.91.66"
+      "104.21.93.143"
     ],
     "source": "CFData-WEB v2.0.2 official -dc NRT random 6534 samples (delay150 & delay300) + nsb -dc NRT over 1769-IP pool; candidate datacenter NRT at scan time"
   },
   "followup_20261230_22": {
     "reason_for_user_high_latency_observation": "previous group included 14 fallback HK/US nodes; runtime history at 21:58 showed some 600–5000ms/0ms/timeout; also testing all members concurrently on evening China Mobile/Cloudflare Worker line adds jitter",
-    "action": "group reduced/replaced to requested regional composition 8/5/5/3; new JP nodes added and tested; runtime reloaded",
+    "action": "After user repeated complaint, re-tested all HK + SG/JP candidates via controller sequentially and revised the 21 members to more stable picks (HK119/81/112 replaced by 103/31/120 after extra tests; SG switched to 10/13/4/16/2; JP switched to 94.226/81.6/88.197/91.66/83.190); raw profile, script, runtime config updated and hot-reloaded again at ~22:50.",
     "measured_files": [
       "delay-tests-regional-2210.json",
       "delay-tests-robustness-2214.json",
       "delay-tests-hk-extra-2216.json",
       "delay-tests-jp7-3rounds-2218.json",
-      "delay-tests-final-group21.json"
+      "delay-tests-final-group21.json",
+      "delay-tests-hk-all-2238.json",
+      "delay-tests-hk-candidates-3rounds-2240.json",
+      "delay-tests-sg-2rounds-seq-2242.json",
+      "delay-tests-hk-28-2rounds-seq-2244.json",
+      "delay-tests-jp7-2rounds-seq-2246.json",
+      "delay-tests-final-revised-group21-2252.json"
     ]
   }
 }
